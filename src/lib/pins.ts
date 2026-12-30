@@ -22,84 +22,72 @@ const isPinPosition = (value: unknown): value is PinPosition => {
   );
 };
 
-const parsePinEntry = (entry: unknown, index: number): PinData => {
+const toOptionalString = (value: unknown): string | undefined => {
+  if (typeof value !== "string") {
+    return undefined;
+  }
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : undefined;
+};
+
+const toOptionalVideoStartTime = (value: unknown): number | undefined => {
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 0) {
+    return undefined;
+  }
+  return value;
+};
+
+const parsePinEntry = (entry: unknown): PinData | null => {
   if (!isRecord(entry)) {
-    throw new Error(`data.json[${index}] はオブジェクトである必要があります`);
+    return null;
   }
 
-  const {
-    name,
-    type,
-    address,
-    description,
-    videoId,
-    videoTitle,
-    videoStartTime,
-    position,
-    url,
-  } = entry;
+  const name = toOptionalString(entry.name);
+  const { type, position } = entry;
 
-  if (typeof name !== "string" || name.length === 0) {
-    throw new Error(`data.json[${index}].name が不正です`);
-  }
-  if (!isPinType(type)) {
-    throw new Error(`data.json[${index}].type が不正です`);
-  }
-  if (address !== undefined && typeof address !== "string") {
-    throw new Error(`data.json[${index}].address が不正です`);
-  }
-  if (typeof description !== "string" || description.length === 0) {
-    throw new Error(`data.json[${index}].description が不正です`);
-  }
-  if (typeof videoId !== "string" || !isValidYouTubeVideoId(videoId)) {
-    throw new Error(`data.json[${index}].videoId が不正です`);
-  }
-  if (typeof videoTitle !== "string" || videoTitle.length === 0) {
-    throw new Error(`data.json[${index}].videoTitle が不正です`);
-  }
-  if (
-    videoStartTime !== undefined &&
-    (typeof videoStartTime !== "number" ||
-      !Number.isInteger(videoStartTime) ||
-      videoStartTime < 0)
-  ) {
-    throw new Error(`data.json[${index}].videoStartTime が不正です`);
-  }
-  if (!isPinPosition(position)) {
-    throw new Error(`data.json[${index}].position が不正です`);
-  }
-  if (typeof url !== "string") {
-    throw new Error(`data.json[${index}].url が不正です`);
+  if (name === undefined || !isPinType(type) || !isPinPosition(position)) {
+    return null;
   }
 
-  const safeUrl = getSafeExternalUrl(url);
-  if (safeUrl === null) {
-    throw new Error(
-      `data.json[${index}].url は安全な http/https URL である必要があります`,
-    );
-  }
+  const address = toOptionalString(entry.address);
+  const description = toOptionalString(entry.description);
+  const rawVideoId = toOptionalString(entry.videoId);
+  const videoId =
+    rawVideoId !== undefined && isValidYouTubeVideoId(rawVideoId)
+      ? rawVideoId
+      : undefined;
+  const videoTitle = toOptionalString(entry.videoTitle);
+  const videoStartTime = toOptionalVideoStartTime(entry.videoStartTime);
+  const rawUrl = toOptionalString(entry.url);
+  const url =
+    rawUrl !== undefined
+      ? (getSafeExternalUrl(rawUrl) ?? undefined)
+      : undefined;
 
   return {
     name,
     type,
-    address,
-    description,
-    videoId,
-    videoTitle,
-    videoStartTime,
     position: {
       lat: position.lat,
       lng: position.lng,
     },
-    url: safeUrl,
+    ...(address !== undefined ? { address } : {}),
+    ...(description !== undefined ? { description } : {}),
+    ...(videoId !== undefined ? { videoId } : {}),
+    ...(videoTitle !== undefined ? { videoTitle } : {}),
+    ...(videoStartTime !== undefined ? { videoStartTime } : {}),
+    ...(url !== undefined ? { url } : {}),
   };
 };
 
 const parsePinData = (input: unknown): readonly PinData[] => {
   if (!Array.isArray(input)) {
-    throw new Error("data.json は配列である必要があります");
+    return [];
   }
-  return input.map((entry, index) => parsePinEntry(entry, index));
+  return input.flatMap((entry) => {
+    const parsed = parsePinEntry(entry);
+    return parsed === null ? [] : [parsed];
+  });
 };
 
 /** 実行時バリデーション済みのスポットピン一覧 */

@@ -13,7 +13,7 @@ body {
 .dialog-backdrop {
   background-color: black;
   opacity: 0.5;
-  transition: opacity .2s ease;
+  transition: opacity 0.2s ease;
 
   &[data-starting-style],
   &[data-ending-style] {
@@ -23,10 +23,17 @@ body {
 
 .dialog-popup {
   opacity: 1;
-  transition: all .2s ease;
+  transition: opacity 0.2s ease;
 
   &[data-starting-style],
   &[data-ending-style] {
     opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog-backdrop,
+  .dialog-popup {
+    transition: none;
   }
 }

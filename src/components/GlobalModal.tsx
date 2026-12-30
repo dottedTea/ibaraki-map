@@ -4,9 +4,9 @@ import { RiCloseLine } from "react-icons/ri";
 
 type GlobalModalProps = DialogRootProps & {
   /** タイトル */
-  title: string;
+  readonly title: string;
   /** 子要素 */
-  children: ReactNode;
+  readonly children: ReactNode;
 };
 
 export const GlobalModal = ({
@@ -22,20 +22,26 @@ export const GlobalModal = ({
           className="
             fixed inset-0 m-4 p-4 z-50 dialog-popup
             bg-white rounded-lg overflow-hidden
+            flex flex-col
           "
         >
-          <div className="grid grid-cols-[1fr_40px] items-center">
-            <h2 className="text-lg">{title}</h2>
+          <div className="grid grid-cols-[1fr_40px] items-center shrink-0">
+            <Dialog.Title className="text-lg">{title}</Dialog.Title>
             <Dialog.Close
+              aria-label="閉じる"
               className="
                 w-10 h-10 grid place-items-center rounded-full
                 hover:bg-black/10 transition-colors cursor-pointer
+                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black/80
               "
             >
-              <RiCloseLine className="text-black/60 w-5 h-5" />
+              <RiCloseLine
+                className="text-black/70 w-5 h-5"
+                aria-hidden="true"
+              />
             </Dialog.Close>
           </div>
-          {children}
+          <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>

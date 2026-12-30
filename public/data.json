@@ -234,5 +234,139 @@
       "lng": 140.38204706673378
     },
     "url": "https://oosugi-jinja.or.jp/"
+  },
+  {
+    "name": "鹿島神宮",
+    "type": "spot",
+    "address": "茨城県鹿嶋市宮中 2306-1",
+    "description": "東国三社のうちの1つで、由緒ある神社です。日本建国・武道の神様である「武甕槌大神」を御祭神とされています。",
+    "videoId": "TaY-O3XNZCo",
+    "videoTitle": "古神道×茨城⛩ 鹿島神宮は強力な神が鎮座する神社だった！ #特化Vまつり3",
+    "position": {
+      "lat": 35.969019839154356,
+      "lng": 140.63161395952022
+    },
+    "url": "https://kashimajingu.jp/"
+  },
+  {
+    "name": "常陸野ブルーイング 水戸店",
+    "type": "gourmet",
+    "address": "茨城県水戸市宮町1丁目7-107",
+    "description": "木内酒造さんのビアレストランです。ビールとハンバーガーが最高です。",
+    "videoId": "z--SyiPziGg",
+    "videoTitle": "旅行×茨城🍔 茨城発の酒造会社のグルメ、知っていますか？ #特化Vまつり3",
+    "position": {
+      "lat": 36.3701475,
+      "lng": 140.4768006
+    },
+    "url": "https://kiuchibrewery.co.jp/shop/brewing_mito/"
+  },
+  {
+    "name": "中妻貝塚",
+    "type": "spot",
+    "address": "茨城県取手市小文間4262",
+    "description": "人骨が100体以上も出てきた貝塚😱歴史を知れる重要な史跡ですね。",
+    "videoId": "QUl9rYnhxGw",
+    "videoTitle": "縄文時代×茨城🐚 人骨が約100体も出た貝塚があるらしい... #特化Vまつり3",
+    "position": {
+      "lat": 35.8879272,
+      "lng": 140.10908
+    },
+    "url": "https://www.city.toride.ibaraki.jp/maibun/bunkakatsudo/rekishi/shitebunkazai/nakatsuma.html"
+  },
+  {
+    "name": "JRA 美浦トレーニング・センター",
+    "type": "spot",
+    "address": "茨城県稲敷郡美浦村美駒2500",
+    "description": "最先端の施設で競走馬をトレーニングできる施設！競馬の聖地🐎",
+    "videoId": "pKjadk8i8pc",
+    "videoTitle": "馬の世界×茨城🏇 美浦トレセンは競馬界でとても重要な場所だった！ #特化Vまつり3",
+    "position": {
+      "lat": 35.9843563,
+      "lng": 140.3078553
+    },
+    "url": "https://www.jra.go.jp/facilities/tc/miho/"
+  },
+  {
+    "name": "弘道館",
+    "type": "spot",
+    "address": "茨城県水戸市三の丸1丁目6-29",
+    "description": "江戸時代の総合大学！周辺も歴史を感じられる街並みです。",
+    "videoId": "d4wW5o_vpH0",
+    "videoTitle": "江戸時代の総合大学？水戸駅から気軽に行ける歴史的建造物！ #茨城県 #いばらき観光マイスター",
+    "position": {
+      "lat": 36.3751337,
+      "lng": 140.4778922
+    },
+    "url": "https://kodokan-ibaraki.jp/"
+  },
+  {
+    "name": "まるみつ旅館",
+    "type": "spot",
+    "address": "茨城県北茨城市平潟町235",
+    "description": "あんこう愛がすごい旅館さんです。あんこう鍋を含めお食事が最高です。",
+    "videoId": "bEavD4fnYj8",
+    "videoTitle": "あんこう愛が強すぎる旅館のどぶ汁が最高でした #茨城県 #いばらき観光マイスター",
+    "position": {
+      "lat": 36.8518698,
+      "lng": 140.7928962
+    },
+    "url": "https://www.marumitsu-net.com/"
+  },
+  {
+    "name": "８代葵フルーツパーラー",
+    "type": "gourmet",
+    "address": "茨城県古河市高野540-1",
+    "description": "丸ごとメロンパフェが食べれるカフェ。他にも茨城のフルーツを使ったメニューが食べられます。",
+    "videoId": "1ldSX4gHBWw",
+    "videoTitle": "【茨城VLOG】HISバスツアーで夜の水族館へ #旅してみた【#いばらき観光マイスター が行く】",
+    "videoStartTime": 111,
+    "position": {
+      "lat": 36.1426463,
+      "lng": 139.7736739
+    },
+    "url": "https://shop.bandotaro.co.jp/detail/3141/"
+  },
+  {
+    "name": "道の駅 さかい",
+    "type": "spot",
+    "address": "茨城県猿島郡境町新吉町1323-1",
+    "description": "境町にある道の駅。地元の食材を使った「さかいサンド」が美味しいです。",
+    "videoId": "1ldSX4gHBWw",
+    "videoTitle": "【茨城VLOG】HISバスツアーで夜の水族館へ #旅してみた【#いばらき観光マイスター が行く】",
+    "videoStartTime": 226,
+    "position": {
+      "lat": 36.102998,
+      "lng": 139.7956504
+    },
+    "url": "https://www.sakaimachi.co.jp/"
+  },
+  {
+    "name": "大洗磯前神社",
+    "type": "spot",
+    "address": "茨城県東茨城郡大洗町磯浜町6890",
+    "description": "磯に立つ鳥居が映える神社。健康にご利益があります。",
+    "videoId": "1ldSX4gHBWw",
+    "videoTitle": "【茨城VLOG】HISバスツアーで夜の水族館へ #旅してみた【#いばらき観光マイスター が行く】",
+    "videoStartTime": 306,
+    "position": {
+      "lat": 36.3158351,
+      "lng": 140.5874772
+    },
+    "url": "https://www.oarai-isosakijinja.net/"
+  },
+  {
+    "name": "アクアワールド茨城県大洗水族館",
+    "type": "spot",
+    "address": "茨城県東茨城郡大洗町磯浜町8252-3",
+    "description": "茨城が誇る水族館。サメの飼育種類数が約60種で日本一です。",
+    "videoId": "1ldSX4gHBWw",
+    "videoTitle": "【茨城VLOG】HISバスツアーで夜の水族館へ #旅してみた【#いばらき観光マイスター が行く】",
+    "videoStartTime": 409,
+    "position": {
+      "lat": 36.3335755,
+      "lng": 140.5940179
+    },
+    "url": "https://www.aquaworld-oarai.com/"
   }
 ]

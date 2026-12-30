@@ -1,14 +1,14 @@
 /**
  * さしまっぷ データ同期スクリプト (Google Apps Script)
  *
- * スプレッドシートの「さしまっぷ」シートの内容を GitHub リポジトリの
+ * スプレッドシートの「スポット一覧」シートの内容を GitHub リポジトリの
  * public/data.json に反映し、GitHub Actions 経由で静的サイトを再デプロイします。
  *
  * セットアップ手順は docs/spreadsheet-sync.md を参照してください。
  */
 
 const CONFIG = {
-  SHEET_NAME: "さしまっぷ",
+  SHEET_NAME: "スポット一覧",
   GITHUB_OWNER: "dottedTea",
   GITHUB_REPO: "ibaraki-map",
   GITHUB_BRANCH: "main",
@@ -100,7 +100,7 @@ function setupGitHubToken() {
 }
 
 /**
- * 「さしまっぷ」シートの内容を GitHub の public/data.json へ同期する。
+ * 「スポット一覧」シートの内容を GitHub の public/data.json へ同期する。
  * メニュー・ボタンからの手動実行および時間主導型トリガーからの定期実行の両方に対応。
  */
 // biome-ignore lint/correctness/noUnusedVariables: GAS entry point

@@ -49,7 +49,7 @@ export const IbarakiMap = ({ pins }: IbarakiMapProps) => {
             (data) =>
               activeFilterSet.has(data.type) && (
                 <AdvancedMarker
-                  key={data.name}
+                  key={`${data.name}-${data.type}-${data.position.lat}-${data.position.lng}`}
                   position={data.position}
                   title={data.name}
                   onClick={() => setOpenModalData(data)}

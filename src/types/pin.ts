@@ -77,17 +77,17 @@ export type PinData = {
   /** 住所 */
   readonly address?: string;
   /** 概要 */
-  readonly description: string;
+  readonly description?: string;
   /** 動画ID */
-  readonly videoId: string;
+  readonly videoId?: string;
   /** 動画タイトル */
-  readonly videoTitle: string;
+  readonly videoTitle?: string;
   /** 動画の開始時間(秒) */
   readonly videoStartTime?: number;
   /** 座標 */
   readonly position: PinPosition;
   /** 公式サイトURL */
-  readonly url: string;
+  readonly url?: string;
 };
 
 /** 値が PinType かどうかを判定する型ガード */

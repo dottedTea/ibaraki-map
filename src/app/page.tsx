@@ -22,14 +22,16 @@ const buildJsonLd = (): string => {
           item: {
             "@type": "TouristAttraction",
             name: pin.name,
-            description: pin.description,
+            ...(pin.description !== undefined
+              ? { description: pin.description }
+              : {}),
             ...(pin.address !== undefined ? { address: pin.address } : {}),
             geo: {
               "@type": "GeoCoordinates",
               latitude: pin.position.lat,
               longitude: pin.position.lng,
             },
-            url: pin.url,
+            ...(pin.url !== undefined ? { url: pin.url } : {}),
           },
         })),
       },

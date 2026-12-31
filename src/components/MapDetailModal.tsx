@@ -49,10 +49,23 @@ export const MapDetailModal = ({ pin, ...restProps }: MapDetailModalProps) => {
     }, 3000);
   };
 
-  const safeUrl = pin ? getSafeExternalUrl(pin.url) : null;
-  const hasValidVideo = pin ? isValidYouTubeVideoId(pin.videoId) : false;
+  const address =
+    pin?.address !== undefined && pin.address !== "" ? pin.address : null;
+  const description =
+    pin?.description !== undefined && pin.description !== ""
+      ? pin.description
+      : null;
+  const videoId =
+    pin?.videoId !== undefined && isValidYouTubeVideoId(pin.videoId)
+      ? pin.videoId
+      : null;
+  const videoTitle =
+    pin?.videoTitle !== undefined && pin.videoTitle !== ""
+      ? pin.videoTitle
+      : null;
+  const safeUrl = pin?.url !== undefined ? getSafeExternalUrl(pin.url) : null;
   const feedbackMessage =
-    pin?.address !== undefined && copyFeedback?.address === pin.address
+    address !== null && copyFeedback?.address === address
       ? copyFeedback.status === "copied"
         ? "住所をコピーしました"
         : "住所のコピーに失敗しました"
@@ -61,14 +74,14 @@ export const MapDetailModal = ({ pin, ...restProps }: MapDetailModalProps) => {
   return (
     <GlobalModal title={pin?.name ?? ""} {...restProps}>
       {pin && (
-        <div>
-          {pin.address !== undefined && pin.address !== "" && (
+        <div className="flex flex-col gap-4 pt-2">
+          {address !== null && (
             <div className="flex flex-wrap items-center gap-1">
-              <p className="text-xs text-black/65">{pin.address}</p>
+              <p className="text-xs text-black/65">{address}</p>
               <GlobalButton
                 type="button"
                 aria-label="住所をコピー"
-                onClick={() => handleCopyAddress(pin.address ?? "")}
+                onClick={() => handleCopyAddress(address)}
               >
                 <RiFileCopyLine
                   className="text-black/65 w-4 h-4"
@@ -84,11 +97,13 @@ export const MapDetailModal = ({ pin, ...restProps }: MapDetailModalProps) => {
               </span>
             </div>
           )}
-          <p className="py-4 text-black/75">{pin.description}</p>
-          {hasValidVideo && (
+          {description !== null && (
+            <p className="text-black/75">{description}</p>
+          )}
+          {videoId !== null && (
             <div>
               <YouTubeEmbed
-                videoid={pin.videoId}
+                videoid={videoId}
                 params={
                   pin.videoStartTime !== undefined && pin.videoStartTime > 0
                     ? `start=${pin.videoStartTime}`
@@ -96,13 +111,15 @@ export const MapDetailModal = ({ pin, ...restProps }: MapDetailModalProps) => {
                 }
                 style="margin: 0 auto;"
               />
-              <p className="md:text-center mt-1 text-xs text-black/65">
-                {pin.videoTitle}
-              </p>
+              {videoTitle !== null && (
+                <p className="md:text-center mt-1 text-xs text-black/65">
+                  {videoTitle}
+                </p>
+              )}
             </div>
           )}
           {safeUrl !== null && (
-            <div className="flex justify-center mt-2">
+            <div className="flex justify-center">
               <GlobalButton type="a" href={safeUrl} target="_blank">
                 <RiLink className="w-5 h-5 text-[#4F5F3A]" aria-hidden="true" />
                 <span className="text-sm text-[#4F5F3A]">ウェブサイト</span>

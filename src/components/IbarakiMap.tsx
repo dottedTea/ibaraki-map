@@ -41,6 +41,7 @@ export const IbarakiMap = ({ pins }: IbarakiMapProps) => {
         <MapBase
           defaultCenter={DEFAULT_CENTER}
           defaultZoom={DEFAULT_ZOOM}
+          gestureHandling="greedy"
           mapId={process.env.NEXT_PUBLIC_GOOGLE_MAP_ID ?? "DEMO_MAP_ID"}
           disableDefaultUI
         >

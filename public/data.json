@@ -368,5 +368,18 @@
       "lng": 140.5940179
     },
     "url": "https://www.aquaworld-oarai.com/"
+  },
+  {
+    "name": "カスイチ（霞ケ浦を自転車で1周）",
+    "type": "activity",
+    "address": "茨城県かすみがうら市志戸崎",
+    "description": "霞ヶ浦の周りを自転車で1周することを「カスイチ」と呼びます。脚に自信のある方はぜひに🔥",
+    "videoId": "i0wU0UAzmuU",
+    "videoTitle": "【ご当地VTuberまつり】霞ヶ浦を自転車で1周しながら茨城紹介してみた【G-1グランプリエントリー動画】",
+    "position": {
+      "lat": 36.0490693,
+      "lng": 140.3791577
+    },
+    "url": "https://cycling.pref.ibaraki.jp/search-ride-plan-result/?route%5B%5D=route_ringring&mileage=mileage_9999&elevation=elevation_9999&point%5B%5D=point_14&point%5B%5D=point_13&point%5B%5D=point_12"
   }
 ]
